@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does OEIS A343502 have finitely many odd terms?\n\nEquivalently, does there exist a natural number $B$ such that $k\\le B$ for every positive integer $k$ with $k\\equiv 1\\pmod{2}$ for which both $\\tau(\\tau(k))$ and $\\tau(k+1)$ are prime?",
+      "id": "common-upper-bound",
+      "lean_fragment": "  ∃ B : ℕ, ∀ k : ℕ,\n    1 ≤ k →\n    k % 2 = 1 →\n    Nat.Prime (k.divisors.card.divisors.card) →\n    Nat.Prime ((k + 1).divisors.card) →\n    k ≤ B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $\\tau(n)$ be the number of positive divisors of $n$.",
+      "id": "positive-domain",
+      "lean_fragment": "∃ B : ℕ, ∀ k : ℕ,\n    1 ≤ k →\n    k % 2 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $k$ with $k\\equiv 1\\pmod{2}$",
+      "id": "odd-members",
+      "lean_fragment": "∀ k : ℕ,\n    1 ≤ k →\n    k % 2 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $\\tau(n)$ be the number of positive divisors of $n$.",
+      "id": "positive-divisor-count",
+      "lean_fragment": "Nat.Prime (k.divisors.card.divisors.card) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which both $\\tau(\\tau(k))$ and $\\tau(k+1)$ are prime?",
+      "id": "iterated-divisor-count-primality",
+      "lean_fragment": "Nat.Prime (k.divisors.card.divisors.card) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which both $\\tau(\\tau(k))$ and $\\tau(k+1)$ are prime?",
+      "id": "successor-divisor-count-primality",
+      "lean_fragment": "Nat.Prime ((k + 1).divisors.card) →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e887b02403128425bb4bb2e688de939c0ec60b66",
+  "reading": {
+    "en": {
+      "contribution": "The formalization asks whether there is one natural number bounding all odd positive integers for which both the iterated divisor count and the divisor count of the successor are prime.",
+      "credit": "Claude H. R. Dequatre is the credited author of the OEIS entry whose third comment sets out the question. The entry gives April 17, 2021 as its author date.",
+      "motivation": "Dequatre recorded only a few odd members in a finite computation and asked whether the full sequence has infinitely many odd members or only finitely many.",
+      "statement": "Does OEIS A343502 have finitely many odd terms?\n\nEquivalently, does there exist a natural number $B$ such that $k\\le B$ for every positive integer $k$ with $k\\equiv 1\\pmod{2}$ for which both $\\tau(\\tau(k))$ and $\\tau(k+1)$ are prime?",
+      "title": "Finiteness of the odd terms of OEIS A343502"
+    },
+    "zh": {
+      "contribution": "形式化用统一的自然数上界表达有限性，涵盖所有满足两个素性条件的奇正整数。两个条件分别涉及连续两次取约数个数和取后继的约数个数。",
+      "credit": "此问出自 Claude H. R. Dequatre 署名的整数数列在线百科全书条目 A343502，位于评论栏第三段。条目的作者栏署期为二〇二一年四月十七日。",
+      "motivation": "Dequatre 在有限范围的枚举中只观察到少数奇数项，进而询问整个数列的奇数项是否只有有限多个。",
+      "statement": "OEIS A343502 的奇数项是否只有有限多个？\n\n等价地，是否存在自然数 $B$，使得每个满足 $k\\equiv 1\\pmod{2}$ 且 $\\tau(\\tau(k))$ 和 $\\tau(k+1)$ 都为素数的正整数 $k$ 都有 $k\\le B$？",
+      "title": "OEIS A343502 奇数项的有限性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-165142-B0BB-FinitenessOfOddTermsInSequenceA343502",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded by positivity. One is odd and positive but its iterated divisor count is one, so it fails primality. A bound can equal the largest qualifying term.",
+    "correspondence": {
+      "conclusion": "The positive answer asserts a single natural-number upper bound for all qualifying terms. Its negation requires a qualifying term greater than each candidate bound.",
+      "correspondence": "Every finite set of natural numbers has an upper bound, using zero for the empty set. A bounded subset of natural numbers is contained in a finite initial interval.",
+      "definitions": "The count of positive divisors is the cardinality of the natural number divisor set. The first test applies this count again to its own result. The second applies the count to the successor.",
+      "hypotheses": "Each candidate is a positive odd natural number, with both the iterated divisor count and the successor divisor count prime.",
+      "reviewer": "site-review-B1RgAdMYXdetg0_3ZPJHDBvhfyWE2Axu9MND64ok1H8",
+      "scope": "The third comment poses the full finite-or-infinite question independently. The compositeness conjecture in the adjacent comment concerns which terms can be prime.",
+      "source_statement": "The heading of OEIS A343502 defines membership. The third paragraph of the Comments section asks whether there are finitely many odd terms."
+    },
+    "dependencies": "The frozen proposition uses Mathlib natural numbers, order, remainder, positive divisors, finite set cardinality and natural-number primality.",
+    "domains": "Both the common bound and each candidate range over natural numbers. The candidate is at least one, so every original divisor-count input, including the first count used as an input again, is positive.",
+    "nonvacuity": "The listed odd term three has first divisor count two, iterated count two, and successor divisor count three. The two counts tested for primality are therefore both prime.",
+    "preparer": "site-publication-e887b02403128425bb4bb2e688de939c0ec60b66",
+    "reviewer": "site-review-B1RgAdMYXdetg0_3ZPJHDBvhfyWE2Axu9MND64ok1H8",
+    "source_sha256": "69677b388822781bedfc639d7de268e13e5ad7cb50d0ed4db285625cf051c9eb",
+    "target_digest": "94fc535c8b444599b46b25a2745a037c66372f239e05cae42ea2d82ca98815fd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Claude H. R. Dequatre"
+    ],
+    "locator": "The third paragraph of the Comments section asks the question. The entry heading defines the sequence.",
+    "path": "README.md",
+    "prior_credit": "Claude H. R. Dequatre posed the odd-term finiteness question in the Comments section of OEIS entry A343502.",
+    "revision": "e887b02403128425bb4bb2e688de939c0ec60b66",
+    "sha256": "69677b388822781bedfc639d7de268e13e5ad7cb50d0ed4db285625cf051c9eb"
+  },
+  "source_digest": "69677b388822781bedfc639d7de268e13e5ad7cb50d0ed4db285625cf051c9eb",
+  "sources": {
+    "README.md": {
+      "sha256": "69677b388822781bedfc639d7de268e13e5ad7cb50d0ed4db285625cf051c9eb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ B : ℕ, ∀ k : ℕ,\n    1 ≤ k →\n    k % 2 = 1 →\n    Nat.Prime (k.divisors.card.divisors.card) →\n    Nat.Prime ((k + 1).divisors.card) →\n    k ≤ B\n",
+    "state": "preparing",
+    "target_digest": "94fc535c8b444599b46b25a2745a037c66372f239e05cae42ea2d82ca98815fd"
+  },
+  "target_id": "proposition"
+}

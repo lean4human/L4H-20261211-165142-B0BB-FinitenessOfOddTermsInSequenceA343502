@@ -24,6 +24,30 @@
           "value": "此问考察 Dequatre 数列中满足两项约数个数素性条件的奇数是否有统一上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded by positivity. One is odd and positive but its iterated divisor count is one, so it fails primality. A bound can equal the largest qualifying term.",
+        "correspondence": {
+          "conclusion": "The positive answer asserts a single natural-number upper bound for all qualifying terms. Its negation requires a qualifying term greater than each candidate bound.",
+          "correspondence": "Every finite set of natural numbers has an upper bound, using zero for the empty set. A bounded subset of natural numbers is contained in a finite initial interval.",
+          "definitions": "The count of positive divisors is the cardinality of the natural number divisor set. The first test applies this count again to its own result. The second applies the count to the successor.",
+          "hypotheses": "Each candidate is a positive odd natural number, with both the iterated divisor count and the successor divisor count prime.",
+          "reviewer": "site-review-B1RgAdMYXdetg0_3ZPJHDBvhfyWE2Axu9MND64ok1H8",
+          "scope": "The third comment poses the full finite-or-infinite question independently. The compositeness conjecture in the adjacent comment concerns which terms can be prime.",
+          "source_statement": "The heading of OEIS A343502 defines membership. The third paragraph of the Comments section asks whether there are finitely many odd terms."
+        },
+        "dependencies": "The frozen proposition uses Mathlib natural numbers, order, remainder, positive divisors, finite set cardinality and natural-number primality.",
+        "domains": "Both the common bound and each candidate range over natural numbers. The candidate is at least one, so every original divisor-count input, including the first count used as an input again, is positive.",
+        "evidence": {
+          "audit_sha256": "cd6cd12f1ec15e3bf9704fff37763d3024af644bf4307eccba1caff520e6af73",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a93120c6ecc8a7ed3f776c947c2a7e3c0eeee72959f4da4595b5384175a8f490"
+        },
+        "nonvacuity": "The listed odd term three has first divisor count two, iterated count two, and successor divisor count three. The two counts tested for primality are therefore both prime.",
+        "preparer": "site-publication-e887b02403128425bb4bb2e688de939c0ec60b66",
+        "reviewer": "site-review-B1RgAdMYXdetg0_3ZPJHDBvhfyWE2Axu9MND64ok1H8",
+        "source_sha256": "69677b388822781bedfc639d7de268e13e5ad7cb50d0ed4db285625cf051c9eb",
+        "target_digest": "94fc535c8b444599b46b25a2745a037c66372f239e05cae42ea2d82ca98815fd"
+      },
       "source": {
         "authors": [
           "Claude H. R. Dequatre"
@@ -34,7 +58,7 @@
         "revision": "e887b02403128425bb4bb2e688de939c0ec60b66",
         "sha256": "69677b388822781bedfc639d7de268e13e5ad7cb50d0ed4db285625cf051c9eb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "94fc535c8b444599b46b25a2745a037c66372f239e05cae42ea2d82ca98815fd"
     }
   }
