@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty set would admit zero as a bound and a nonempty finite set admits its maximum. The upper-bound relation includes equality.",
+      "clause": "common-upper-bound",
+      "conclusion": "A proof of the target gives the affirmative answer. A proof of its negation shows that above every natural bound there is a qualifying odd term.",
+      "definitions": "A subset of the natural numbers is finite exactly when it has a natural-number upper bound, by taking a maximum or using a finite initial interval.",
+      "dependencies": "The Lean target uses natural-number order to express boundedness. No set of indices or explicit enumeration is needed for this encoding.",
+      "hypotheses": "The successive implications apply the bound to each candidate meeting positivity, oddness and both primality requirements.",
+      "nonvacuity": "Three is odd and has prime iterated divisor count two and prime successor divisor count three, so any bound must cover at least three.",
+      "quantifiers": "One natural number is chosen before quantifying over every natural-number candidate, so the bound is uniform.",
+      "scope_and_credit": "The third Comments paragraph of the entry credited to Claude H. R. Dequatre asks about all odd terms. The adjacent compositeness theorem controls prime membership.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded explicitly. One is admitted to the domain and then fails the iterated divisor-count primality condition.",
+      "clause": "positive-domain",
+      "conclusion": "The uniform upper bound applies to each qualifying positive integer. Positivity is preserved as a condition on candidates rather than on the bound.",
+      "definitions": "For positive natural numbers, the divisor finset counts precisely the positive divisors. The source computation explicitly starts with positive integers.",
+      "dependencies": "The premise uses natural-number order from Mathlib. For every candidate in this domain the positive-divisor count is defined at the relevant inputs.",
+      "hypotheses": "The natural number candidate must be at least one before the oddness condition and the two primality conditions are applied.",
+      "nonvacuity": "Three and fifteen are positive odd entries in the source data, and both are included in the domain of the formal proposition.",
+      "quantifiers": "Every candidate still ranges over all natural numbers. The premise that it is at least one restricts the candidate domain to the positive integers.",
+      "scope_and_credit": "The positive-integer domain comes from Dequatre’s entry and the first Comments paragraph. The finite computation there gives sample data for an unrestricted domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and two have remainder zero and are outside the odd scope. One has remainder one and is ruled out by the divisor-count conditions.",
+      "clause": "odd-members",
+      "conclusion": "The bound covers odd members, including odd prime members such as three and odd composite members such as fifteen.",
+      "definitions": "A natural number is odd exactly when division by two has remainder one, which is the congruence to one modulo two in both language versions.",
+      "dependencies": "The predicate uses the Mathlib natural-number remainder operation at the fixed, nonzero divisor two.",
+      "hypotheses": "Only positive candidates with remainder one modulo two can trigger the conclusion, and each must also pass the two prime-count tests.",
+      "nonvacuity": "The OEIS term list includes three and fifteen, and each has remainder one modulo two.",
+      "quantifiers": "The remainder condition is imposed on each universally quantified candidate after the shared bound has been chosen.",
+      "scope_and_credit": "Odd terms are the subject of Dequatre’s third Comments paragraph. The separate compositeness conjecture allows odd composite terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisor count of one is one. For three the divisors are one and three, giving a first count of two and a valid positive input to the next count.",
+      "clause": "positive-divisor-count",
+      "conclusion": "The counts used by the two prime predicates have the same positive-divisor convention as the sequence heading.",
+      "definitions": "The cardinality of the natural-number divisor finset counts each positive divisor once, including one and the input itself.",
+      "dependencies": "Mathlib supplies the natural-number divisor finset and its finite cardinality. The target applies those operations directly.",
+      "hypotheses": "The candidate is positive and its successor is positive. The presence of at least one divisor makes the first divisor count a positive input for the nested test.",
+      "nonvacuity": "For the listed member three, the divisor counts of three, two and four are two, two and three respectively, confirming the definition gives a qualifying odd example.",
+      "quantifiers": "The divisor count is evaluated on each positive input as a function throughout the candidate tests, with no additional choice of counting convention.",
+      "scope_and_credit": "Dequatre’s entry heading gives the divisor-count convention, and both bilingual assumptions specify that the divisors counted are positive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At candidate one both successive counts are one, and one is not prime. At candidate fifteen the successive counts are four and three.",
+      "clause": "iterated-divisor-count-primality",
+      "conclusion": "A positive odd candidate failing the nested test creates no bound obligation. Passing it together with the successor test yields the bound obligation.",
+      "definitions": "The first cardinality counts divisors of the candidate. The next cardinality counts divisors of that first cardinality. Primality is applied to the second count.",
+      "dependencies": "The expression uses two successive Mathlib divisor finsets and their cardinalities with a single natural-number prime predicate.",
+      "hypotheses": "The nested count must be prime in conjunction with the successor divisor-count test. The two premises in the implication encode this conjunction.",
+      "nonvacuity": "For the listed odd member three the two successive divisor counts are two and two. The final count is prime.",
+      "quantifiers": "The first prime test is checked for every positive odd candidate sent to the implication and is independent of the choice of upper-bound value.",
+      "scope_and_credit": "Dequatre’s entry heading puts the divisor count inside another divisor count in the first prime condition, which is carried over in full.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a positive odd candidate the successor is an even natural number at least two, so a divisor count at zero cannot arise.",
+      "clause": "successor-divisor-count-primality",
+      "conclusion": "The conclusion bounds the original candidate. The successor enters only the second membership condition.",
+      "definitions": "The successor is formed by adding one to the candidate before taking the cardinality of its positive-divisor finset and testing that count for primality.",
+      "dependencies": "The formula uses natural addition, the Mathlib divisor finset, its cardinality and natural-number primality.",
+      "hypotheses": "The successor’s divisor count and the nested count must both be prime for a positive odd candidate to qualify.",
+      "nonvacuity": "For the listed odd member three, the successor four has three positive divisors, so the second test holds. Its nested count is also prime.",
+      "quantifiers": "The successor divisor-count test is applied to the same universally quantified candidate as the other premises.",
+      "scope_and_credit": "The second prime condition is stated in the OEIS entry heading. The adjacent theorem uses that condition in its proof of compositeness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a93120c6ecc8a7ed3f776c947c2a7e3c0eeee72959f4da4595b5384175a8f490",
+  "repository": "lean4human/L4H-20261211-165142-B0BB-FinitenessOfOddTermsInSequenceA343502",
+  "reviewer_operation": "site-review-B1RgAdMYXdetg0_3ZPJHDBvhfyWE2Axu9MND64ok1H8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS entry gives both prime-count membership tests in the heading and asks the independent odd-term finiteness question in the third Comments paragraph. The frozen manuscript preserves the question and describes its upper-bound equivalent. The target supplies one shared natural bound, with every positive odd natural number satisfying both tests subject to that bound. Finiteness and boundedness agree for subsets of natural numbers. The second Comments paragraph and the registered TrureTuring result concern compositeness. The finite enumeration provides sample members and leaves odd-term finiteness open in the archived material.",
+  "source_digest": "69677b388822781bedfc639d7de268e13e5ad7cb50d0ed4db285625cf051c9eb",
+  "target_id": "proposition"
+}
